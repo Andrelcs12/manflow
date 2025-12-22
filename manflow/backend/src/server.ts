@@ -2,6 +2,8 @@ import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import projectRoutes from './project/project.routes'
+import authRoutes from "./auth/auth.routes";
+import userRoutes from "./user/user.routes";
 
 const app = express()
 
@@ -13,6 +15,10 @@ app.use(cookieParser())
 app.use(express.json())
 
 app.use('/api/user', projectRoutes)
+app.use("/auth", authRoutes);
+app.use("/users", userRoutes);
+
+
 
 app.get('/', (req, res) => {
 res.json({ message: 'API Manflow rodando – 2025' })
